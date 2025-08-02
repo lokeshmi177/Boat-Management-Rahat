@@ -212,14 +212,14 @@ class DashboardController extends Controller
         ->latest('updated_at')
         ->first();
 
-    if ($latestMaintainedBoat) {
-        $activities[] = [
-            'title' => 'Boat maintenance',
-            'location' => optional($latestMaintainedBoat->district)->district_name ?? 'Unknown District',
-            'status' => 'pending',
-            'time_ago' => $latestMaintainedBoat->updated_at->diffForHumans(),
-        ];
-    }
+    // if ($latestMaintainedBoat) {
+    //     $activities[] = [
+    //         'title' => 'Boat maintenance',
+    //         'location' => optional($latestMaintainedBoat->district)->district_name ?? 'Unknown District',
+    //         'status' => 'pending',
+    //         'time_ago' => $latestMaintainedBoat->updated_at->diffForHumans(),
+    //     ];
+    // }
 
     return response()->json([
         'status' => 'success',
@@ -302,10 +302,4 @@ class DashboardController extends Controller
 
     return response()->json(['error' => 'User has no district ID'], 400);
 }
-
-
-
-
-
-
 }
